@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Your Order - Foodie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary-glow: #ff4757;
+            --secondary-glow: #ffa502;
+            --dark-bg: #0b0b0e;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-light: #f5f6fa;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #16161a 0%, #0b0b0e 100%);
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .tracking-container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 40px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+       h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin: 0;
+    /* Yahan --primary ko badal kar --primary-glow kar diya hai */
+    background: linear-gradient(to right, #ffffff, var(--primary-glow));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+        .subtitle {
+            color: #a4b0be;
+            margin-bottom: 40px;
+            font-size: 0.95rem;
+        }
+
+        /* Progress Bar Timeline Styling */
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-bottom: 40px;
+            padding: 0 10px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1;
+        }
+
+        .timeline-progress {
+            position: absolute;
+            top: 25px;
+            left: 0;
+            width: 0%; /* Dynamic width handled by JS */
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-glow), var(--secondary-glow));
+            z-index: 2;
+            transition: width 0.5s ease;
+        }
+
+        .step {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 70px;
+        }
+
+        .icon-box {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: #1e1e24;
+            border: 2px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #a4b0be;
+            transition: all 0.4s ease;
+        }
+
+        .step.active .icon-box {
+            background: var(--primary-glow);
+            color: white;
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 15px rgba(255, 71, 87, 0.6);
+        }
+
+        .step.completed .icon-box {
+            background: var(--secondary-glow);
+            color: white;
+            border-color: var(--secondary-glow);
+        }
+
+        .step-label {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #a4b0be;
+        }
+
+        .step.active .step-label {
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Order Info Details */
+        .order-details-box {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px dashed var(--card-border);
+            border-radius: 14px;
+            padding: 20px;
+            text-align: left;
+            margin-top: 30px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .info-row:last-child { margin-bottom: 0; }
+        .info-label { color: #a4b0be; }
+        .info-value { font-weight: 500; color: white; }
+
+        .live-status-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--secondary-glow);
+            margin-top: 25px;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-home {
+            display: inline-block;
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            border: 1px solid var(--card-border);
+            transition: all 0.3s;
+        }
+        .btn-home:hover {
+            background: var(--primary-glow);
+            border-color: var(--primary-glow);
+        }
+    </style>
+</head>
+<body>
+
+<div class="tracking-container">
+    <h1>Track Your Feast</h1>
+    <p class="subtitle" id="trackSub">Fetching your live premium order status...</p>
+
+    <div class="timeline">
+        <div class="timeline-progress" id="progressBar"></div>
+        
+        <div class="step" id="step-pending">
+            <div class="icon-box"><i class="fa-solid fa-receipt"></i></div>
+            <div class="step-label">Pending</div>
+        </div>
+        
+        <div class="step" id="step-kitchen">
+            <div class="icon-box"><i class="fa-solid fa-kitchen-set"></i></div>
+            <div class="step-label">Kitchen</div>
+        </div>
+        
+        <div class="step" id="step-delivery">
+            <div class="icon-box"><i class="fa-solid fa-motorcycle"></i></div>
+            <div class="step-label">On Way</div>
+        </div>
+        
+        <div class="step" id="step-delivered">
+            <div class="icon-box"><i class="fa-solid fa-box-content"></i>✅</div>
+            <div class="step-label">Delivered</div>
+        </div>
+    </div>
+
+    <div class="live-status-text" id="liveStatusDisplay">Status: Connecting...</div>
+
+    <div class="order-details-box">
+        <div class="info-row">
+            <span class="info-label">Order ID:</span>
+            <span class="info-value" id="dispId">-</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Customer Name:</span>
+            <span class="info-value" id="dispName">-</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Delivery Address:</span>
+            <span class="info-value" id="dispAddress">-</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Total Amount:</span>
+            <span class="info-value" id="dispTotal" style="color:var(--secondary-glow)">Rs. 0</span>
+        </div>
+    </div>
+
+    <a href="index.html" class="btn-home">Back to Home Menu</a>
+</div>
+
+<script type="module">
+    import { db } from "./firebase-config.js";
+    import { collection, query, orderBy, where, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { auth, onAuthStateChanged } from "./firebase-config.js";
+
+    // FIX: Yeh function ab loop nahi banne dega aur Firebase ko check karne ka poora time dega
+    let isCheckingAuth = true;
+
+    onAuthStateChanged(auth, (user) => {
+        isCheckingAuth = false; // Firebase ne jawab de diya
+
+        if (user) {
+            console.log("Logged in user found:", user.email);
+            // Active User ka sabse latest order track karna
+            loadLatestOrder(user.email);
+        } else {
+            console.log("No user logged in. Redirecting...");
+            alert("Please login first to track your orders!");
+            window.location.replace("login.html");
+        }
+    });
+
+    function loadLatestOrder(email) {
+        // Query: Is logged-in user ke orders uthao, naye wale sabse upar, aur sirf 1 record lao
+        const q = query(
+            collection(db, "Orders"), 
+            where("customerEmail", "==", email),
+            orderBy("createdAt", "desc"),
+            limit(1)
+        );
+
+        // Real-time listener laga diya
+        onSnapshot(q, (snapshot) => {
+            if (snapshot.empty) {
+                document.getElementById('liveStatusDisplay').innerText = "No Orders Found!";
+                document.getElementById('trackSub').innerText = "Aap ne abhi tak koi order place nahi kiya.";
+                return;
+            }
+
+            snapshot.forEach((doc) => {
+                const id = doc.id;
+                const data = doc.data();
+
+                // Screen data update karna
+                document.getElementById('dispId').innerText = id;
+                document.getElementById('dispName').innerText = data.customerName;
+                document.getElementById('dispAddress').innerText = data.customerAddress;
+                document.getElementById('dispTotal').innerText = "Rs. " + data.totalAmount;
+                document.getElementById('trackSub').innerText = "Real-time updates straight from our kitchen";
+
+                // Progress update function call karna
+                updateVisualTimeline(data.orderStatus);
+            });
+        }, (error) => {
+            console.error("Firestore Error:", error);
+        });
+    }
+
+    function updateVisualTimeline(status) {
+        const bar = document.getElementById('progressBar');
+        const sPending = document.getElementById('step-pending');
+        const sKitchen = document.getElementById('step-kitchen');
+        const sDelivery = document.getElementById('step-delivery');
+        const sDelivered = document.getElementById('step-delivered');
+        const statusText = document.getElementById('liveStatusDisplay');
+
+        // Sab classes reset karein pehle
+        [sPending, sKitchen, sDelivery, sDelivered].forEach(el => el.className = 'step');
+
+        if (status === "Pending" || !status) {
+            bar.style.width = "0%";
+            sPending.className = "step active";
+            statusText.innerText = "⏳ Status: Order Pending (Waiting for approval)";
+        } 
+        else if (status === "In Kitchen") {
+            bar.style.width = "33%";
+            sPending.className = "step completed";
+            sKitchen.className = "step active";
+            statusText.innerText = "👨‍🍳 Status: In Kitchen (Chef is preparing your food)";
+        } 
+        else if (status === "Out for Delivery") {
+            bar.style.width = "66%";
+            sPending.className = "step completed";
+            sKitchen.className = "step completed";
+            sDelivery.className = "step active";
+            statusText.innerText = "🚀 Status: Out for Delivery (Rider is rushing to you)";
+        } 
+        else if (status === "Delivered") {
+            bar.style.width = "100%";
+            sPending.className = "step completed";
+            sKitchen.className = "step completed";
+            sDelivery.className = "step completed";
+            sDelivered.className = "step completed active";
+            statusText.innerText = "🎉 Status: Delivered! Enjoy your premium meal!";
+        }
+    }
+</script>

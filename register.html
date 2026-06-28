@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Foodie Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="luxury-auth-body">
+
+<header class="navbar luxury-nav" style="display: flex; justify-content: space-between; align-items: center; padding: 15px 5%;">
+    <div class="logo" style="color: #2f3542 !important; font-weight: bold; font-size: 1.6rem;">🍔 Foodie</div>
+    <nav class="nav" style="display: flex; align-items: center;">
+        <a href="login.html" class="register-btn" style="text-decoration: none; background: #ff4757; color: white; padding: 8px 18px; border-radius: 20px; font-weight: 500;">Login</a>
+    </nav>
+</header>
+
+<div class="luxury-auth-wrapper">
+    <div class="luxury-login-card"> 
+        <div class="auth-header-text">
+            <h2>Create Account</h2>
+            <p>Join the Foodie family to unlock fast checkout and elite discounts</p>
+        </div>
+        
+        <form id="registerForm">
+            <div class="luxury-field">
+                <label><i class="fa-solid fa-user" style="margin-right: 5px; color: #ff4757;"></i> Full Name</label>
+                <input type="text" id="regName" placeholder="Enter your full name (e.g., Ali Khan)" required>
+            </div>
+
+            <div class="luxury-field">
+                <label><i class="fa-solid fa-envelope" style="margin-right: 5px; color: #ff4757;"></i> Email Address</label>
+                <input type="email" id="regEmail" placeholder="Enter your email" required>
+            </div>
+
+            <div class="luxury-field">
+                <label><i class="fa-solid fa-lock" style="margin-right: 5px; color: #ff4757;"></i> Password</label>
+                <input type="password" id="regPassword" placeholder="Create a password (min. 6 characters)" minlength="6" required>
+            </div>
+
+            <button type="submit" class="luxury-submit-btn">🚀 Create Live Account</button>
+        </form>
+
+        <p class="luxury-auth-switch">Already have an account? <a href="login.html">Login Here</a></p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+<script type="module">
+    // Config se sirf 'auth' lein kyunki baqi cheezein wahan nahi hain
+    import { auth } from "./firebase-config.js";
+    // Baqi asli authentication ka function direct web link se lein
+    import { createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+        e.preventDefault(); 
+        
+        const name = document.getElementById('regName').value;
+        const email = document.getElementById('regEmail').value;
+        const password = document.getElementById('regPassword').value;
+        
+        createUserWithEmailAndPassword(auth, email, password)
+            .then((userCredential) => {
+                alert('Account Created Successfully, ' + name + '! Redirecting to Login Page...');
+                window.location.href = "login.html";
+            })
+            .catch((error) => {
+                alert("Registration Error: " + error.message);
+            });
+    });
+</script>

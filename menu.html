@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Premium Menu - Foodie Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-glow: #ff4757;
+            --secondary-glow: #ffa502;
+            --dark-bg: #0b0b0e;
+            --card-bg: rgba(255, 255, 255, 0.02);
+            --card-border: rgba(255, 255, 255, 0.07);
+            --text-light: #f5f6fa;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #16161a 0%, #0b0b0e 100%);
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        /* Navbar glass effect & Logo Fix */
+        .navbar {
+            background: rgba(11, 11, 14, 0.9) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+        }
+
+        .navbar .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #fff !important;
+            text-shadow: 0 0 10px rgba(255, 71, 87, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        .navbar .nav a {
+            color: #a4b0be;
+            text-decoration: none;
+            margin-left: 20px;
+            transition: color 0.3s;
+        }
+
+        .navbar .nav a:hover {
+            color: var(--primary-glow);
+        }
+
+        /* Header Intro */
+        .menu-header-container {
+            text-align: center;
+            padding: 80px 20px 50px;
+            background: radial-gradient(circle at center, rgba(255, 71, 87, 0.12) 0%, transparent 65%);
+        }
+
+        .menu-page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            font-weight: 600;
+            background: linear-gradient(to right, #fff, #ff4757, #ffa502);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .menu-subtitle {
+            color: #a4b0be;
+            font-size: 1.15rem;
+            margin-bottom: 35px;
+        }
+
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            border: 2px solid var(--primary-glow);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .back-home:hover {
+            background: var(--primary-glow);
+            box-shadow: 0 0 20px rgba(255, 71, 87, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Floating Navigation Bar */
+        .category-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 10px auto 60px;
+            padding: 10px 20px;
+            max-width: 1000px;
+            position: sticky;
+            top: 75px;
+            z-index: 999;
+        }
+
+        .category-link {
+            background: rgba(20, 20, 25, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--card-border);
+            color: #dcdde1;
+            padding: 10px 22px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .category-link:hover {
+            background: linear-gradient(135deg, var(--primary-glow), var(--secondary-glow));
+            color: white;
+            border-color: transparent;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.3);
+        }
+
+        /* Section Containers */
+        .category-container {
+            max-width: 1300px;
+            margin: 0 auto 80px;
+            padding: 0 25px;
+        }
+
+        .category-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            color: #fff;
+            margin-bottom: 35px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .category-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-glow), var(--secondary-glow));
+            border-radius: 2px;
+        }
+
+        /* 5 Column Grid Layout for 20 Items */
+        .premium-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .premium-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s;
+        }
+
+        .premium-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 71, 87, 0.4);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 71, 87, 0.15);
+        }
+
+        .image-wrapper {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+            background: #16161a;
+        }
+
+        .premium-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .premium-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .card-info {
+            padding: 20px;
+            text-align: left;
+        }
+
+        .card-info h3 {
+            font-size: 1.15rem;
+            color: #fff;
+            margin: 0 0 8px 0;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-info p {
+            color: #a4b0be;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            margin: 0 0 20px 0;
+            height: 38px;
+            overflow: hidden;
+        }
+
+        /* Premium Order Button */
+        .premium-btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, #ff4757 0%, #ff6b81 100%);
+            color: white;
+            padding: 10px;
+            border-radius: 12px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            border: none;
+            box-sizing: border-box;
+            cursor: pointer;
+        }
+
+        .premium-card:hover .premium-btn {
+            background: linear-gradient(135deg, #ffa502 0%, #ff7f50 100%);
+            box-shadow: 0 4px 15px rgba(254, 165, 2, 0.3);
+        }
+
+        /* Footer Tuning */
+        .pro-footer {
+            border-top: 1px solid var(--card-border);
+            padding: 40px 20px;
+            text-align: center;
+            background: #060608;
+            margin-top: 100px;
+        }
+
+        /* Smooth scroll effect */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">🍔 Foodie</div>
+    <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="menu.html" style="color: #ff4757; font-weight: bold;">Menu</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="menu-header-container">
+    <h1 class="menu-page-title">Discover Our Premium Menu</h1>
+    <p class="menu-subtitle">Savor the blend of traditional taste and modern culinary mastery</p>
+    <a href="index.html" class="back-home"><span>⬅</span> Back to Home</a>
+</div>
+
+<div class="category-nav">
+    <a href="#fast-food" class="category-link">🍔 Fast Food</a>
+    <a href="#italian" class="category-link">🍕 Italian Delights</a>
+    <a href="#desi-snacks" class="category-link">🥟 Desi Snacks</a>
+    <a href="#refreshments" class="category-link">🍹 Drinks & Juices</a>
+</div>
+
+<div class="category-container" id="fast-food">
+    <h2 class="category-title">Burgers & Shawarma</h2>
+    <section class="premium-grid">
+        <div class="premium-card">
+            <div class="image-wrapper">
+                <img src="https://i.pinimg.com/736x/1f/b9/a6/1fb9a6958c8c5c7bd1c01cd0420e30ba.jpg" alt="Zinger Burger">
+            </div>
+            <div class="card-info">
+                <h3>Zinger Burger</h3>
+                <p>Crispy breast piece chicken with premium mayo lettuce combo.</p>
+                <button onclick="addToCart('ff-1', 'Zinger Burger', 380, 'Crispy breast piece chicken with premium mayo lettuce combo.')" class="premium-btn">Order Now</button>
+            </div>
+        </div>
+        <div class="premium-card">
+            <div class="image-wrapper">
+                <img src="https://i.pinimg.com/736x/12/19/2b/12192b9312b0e6f39b3c038638dff455.jpg" alt="Beef Burger">
+            </div>
+            <div class="card-info">
+                <h3>Classic Beef Burger</h3>
+                <p>Juicy smashed beef patty layered inside melted cheddar slice.</p>
+                <button onclick="addToCart('ff-2', 'Classic Beef Burger', 450, 'Juicy smashed beef patty layered inside melted cheddar slice.')" class="premium-btn">Order Now</button>
+            </div>
+        </div>
+        <div class="premium-card">
+            <div class="image-wrapper">
+                <img src="https://i.pinimg.com/736x/3b/03/1f/3b031f3a47a7dc7bb3220a683b895e3d.jpg" alt="Grilled Chicken Burger">
+            </div>
+            <div class="card-info">
+                <h3>Grilled BBQ Burger</h3>
+                <p>Smoky grilled breast fillet tossed with dynamic honey BBQ dressing.</p>
+                <button onclick="addToCart('ff-3', 'Grilled BBQ Burger', 420, 'Smoky grilled breast fillet tossed with dynamic honey BBQ dressing.')" class="premium-btn">Order Now</button>
+            </div>
+        </div>
+        <div class="premium-card">
+            <div class="image-wrapper">
+                <img src="https://i.pinimg.com/736x/b0/97/70/b09770ec681daedcda241b2a077bd153.jpg" alt="Chicken Shawarma">
+            </div>
+            <div class="card-info">
+                <h3>Chicken Shawarma</h3>
+                <p>Spicy charcoal grilled shredded chicken wrapped inside soft pita.</p>
+                <button onclick="addToCart('ff-4', 'Chicken Shawarma', 180, 'Spicy charcoal grilled shredded chicken wrapped inside soft pita.')" class="premium-btn">Order Now</button>
+            </div>
+        </div>
+        <div class="premium-card">
+            <div class="image-wrapper">
+                <img src="https://i.pinimg.com/736x/f0/77/e7/f077e70250805654b38a7dbcf74c8e74.jpg" alt="Platter Shawarma">
+            </div>
+            <div class="card-info">
+                <h3>Shawarma Platter</h3>
+                <p>Served beautifully with olive garlic hummus mix and dynamic salads.</p>
+                <button onclick="addToCart('ff-5', 'Shawarma Platter', 350, 'Served beautifully with olive garlic hummus mix and dynamic salads.')" class="premium-btn">Order Now</button>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div class="category-container" id="italian">
+    <h2 class="category-title">Pizza & Pasta</h2>
+    <section class="premium-grid">
+        <div class="premium-card">
+            <div class="image-wrapper">
+                <img src="https://i.pinimg.com/736x/7e/e1/ff/7ee1ff241173dcee63f6c69a4757f509.jpg" alt="Cheese Pizza">
+            </div>
+            <div class="card-info">
+                <h3>Cheese Pizza</h3>
+                <p>Rich premium Italian stringy mozzarella and authentic basil leaves sauce.</p>
+                <button onclick="addToCart('it-1', 'Cheese Pizza', 700, 'Rich premium Italian stringy mozzarella and authentic basil leaves sauce.')" class="premium-btn">Order Now</button>
+            </div>
+        </div>
+        <div class="premium-card">
+            <div class="image-wrapper">
+                <img src="https://i.pinimg.com/736x/c3/48/16/c34816725ac960bf3b7a86f131f1d693.jpg" alt="Chicken Tikka Pizza">
+            </div>
+            <div class="card-info">
+                <h3>Chicken Tikka Pizza</h3>
+                <p>Smoked tikka chunks perfectly spiced along with fresh onions peppers toppings.</p>
+                <button onclick="addToCart('it-2', 'Chicken Tikka Pizza', 850, 'Smoked tikka chunks perfectly spiced along with fresh onions peppers toppings.')" class="premium-btn">Order Now</button>
+            </div>
+        </div>
+        <div class="premium-card">
+            <div class="image-wrapper">
+                <img src="https://i.pinimg.com/736x/d9/65/78/d96578ca4b7a22bfb3f3df91358ab54b.jpg" alt="Pepperoni Pizza">
+            </div>
+            <div class="card-info">
+                <h3>Pepperoni Feast</h3>
+                <p>Loaded with crispy beef pepperoni slices over double mozzarella cheese layers.</p>
+                <button onclick="addToCart('it-3', 'Pepperoni Feast', 950, 'Loaded with crispy beef pepperoni slices over double mozzarella cheese layers.')" class="premium-btn">Order Now</button>
+            </div>
+        </div>
+        <div class="premium-card">
+            <div class="image-wrapper">
+                <img src="https://i.pinimg.com/736x/d6/f8/51/d6f8510d41b04fc02688da780e61f537.jpg" alt="Alfredo Pasta">
+            </div>
+            <div class="card-info">
+                <h3>Alfredo Pasta</h3>
+                <p>Fettuccine submerged inside rich dairy butter and heavy parmesan cheese sauce.</p>
+                <button onclick="addToCart('it-4', 'Alfredo Pasta', 650, 'Fettuccine submerged inside rich dairy butter and heavy parmesan cheese sauce.')" class="premium-btn">Order Now</button>
+            </div>
+        </div>
+        <div class="premium-card">
+            <div class="image-wrapper">
+                <img src="https://i.pinimg.com/1200x/fe/20/34/fe20347922579377257c25da1bfb515e.jpg" alt="Spicy Pasta">
+            </div>
+            <div class="card-info">
+                <h3>Arrabiata Pasta</h3>
+                <p>Fiery dynamic red sauce tossed well with hot garlic and fresh chili flakes.</p>
+                <button onclick="addToCart('it-5', 'Arrabiata Pasta', 600, 'Fiery dynamic red sauce tossed well with hot garlic and fresh chili flakes.')" class="premium-btn">Order Now</button>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div class="category-container" id="desi-snacks">
+    <h2 class="category-title">Samosa & Tikkiyan</h2>
+    <section class="premium-grid">
+        <div class="premium-card">
+            <div class="image-wrapper">
+                <img src="https://i.pinimg.com/1200x/50/df/f3/50dff3e034ff1351e91bedfd502dde4d.jpg" alt="Aloo Samosa">
+            </div>
+            <div class="card-info">
+                <h3>Aloo Samosa (2 Pcs)</h3>
+                <p>Extra crunchy golden shell containing seasoned uniform spicy mashed potatoes.</p>
+                <button onclick="addToCart('ds-1', 'Aloo Samosa (2 Pcs)', 60, 'Extra crunchy golden shell containing seasoned uniform spicy mashed potatoes.')" class="premium-btn">Order Now</button>
+            </div>
+        </div>
+        <div class="premium-card">
+            <div class="image-wrapper">
+                <img src="https://reciperella.com/wp-content/uploads/2025/09/Sambusa_hsyydt.webp" alt="Chicken Samosa">
+            </div>
+            <div class="card-info">
+                <h3>Chicken Samosa (2 Pcs)</h3>
+                <p>Premium crisp triangular pastry loaded with minced savory chicken filling.</p>
+                <button onclick="addToCart('ds-2', 'Chicken Samosa (2 Pcs)', 100, 'Premium crisp triangular pastry loaded with minced savory chicken filling.')" class="premium-btn">Order Now</button>
+            </div>
+        </div>
+        <div class="premium-card">
+            <div class="image-wrapper">
+                <img src="https://i.pinimg.com/1200x/7e/69/98/7e6998becdf123848ceab96d0cb0861f.jpg" alt="Samosa Chaat">
+            </div>
+            <div class="card-info">
+                <h3>Samosa Chaat</h3>
+                <p>Crushed samosa served beautifully under sweet yogurt, spicy chana, and tangy chutneys.</p>
+                <button onclick="addToCart('ds-3', 'Samosa Chaat', 150, 'Crushed samosa served beautifully under sweet yogurt, spicy chana, and tangy chutneys.')" class="premium-btn">Order Now</button>
+            </div>
+        </div>
+        <div class="premium-card">
+            <div class="image-wrapper">
+                <img src="https://i.pinimg.com/1200x/3e/c6/79/3ec6797792bc9fb7f19e8955fa2dc80b.jpg" alt="Aloo Tikki">
+            </div>
+            <div class="card-info">
+                <h3>Aloo Tikkiyan</h3>
+                <p>Pan-fried mashed potato patties infused with rich green herbs mixes.</p>
+                <button onclick="addToCart('ds-4', 'Aloo Tikkiyan', 80, 'Pan-fried mashed potato patties infused with rich green herbs mixes.')" class="premium-btn">Order Now</button>
+            </div>
+        </div>
+        <div class="premium-card">
+            <div class="image-wrapper">
+                <img src="https://i.pinimg.com/736x/fd/e5/f0/fde5f04c7900d3664ea3cc0e88ae5029.jpg" alt="Shami Kabab">
+            </div>
+            <div class="card-info">
+                <h3>Chicken Shami Tikki</h3>
+                <p>Perfect blend of lentils and finely shredded chicken meat compound.</p>
+                <button onclick="addToCart('ds-5', 'Chicken Shami Tikki', 120, 'Perfect blend of lentils and finely shredded chicken meat compound.')" class="premium-btn">Order Now</button>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div class="category-container" id="refreshments">
+    <h2 class="category-title">Drinks & Juices</h2>
+    <section class="premium-grid">
+        <div class="premium-card">
+            <div class="image-wrapper">
+                <img src="https://i.pinimg.com/736x/de/95/11/de95115b1da95b662efcf38e4770a20c.jpg" alt="Cola">
+            </div>
+            <div class="card-info">
+                <h3>Cold Drink Can</h3>
+                <p>Chilled carbonated soft drink can served alongside filled ice cube glasses.</p>
+                <button onclick="addToCart('rf-1', 'Cold Drink Can', 90, 'Chilled carbonated soft drink can served alongside filled ice cube glasses.')" class="premium-btn">Order Now</button>
+            </div>
+        </div>
+        <div class="premium-card">
+            <div class="image-wrapper">
+                <img src="https://i.pinimg.com/736x/f1/b0/db/f1b0dbe62c4ebe674d64b10fd1f4c1df.jpg" alt="Mint Margarita">
+            </div>
+            <div class="card-info">
+                <h3>Mint Margarita</h3>
+                <p>Refreshing summer blend featuring icy fresh mint leaves crushed with sour lemons.</p>
+                <button onclick="addToCart('rf-2', 'Mint Margarita', 180, 'Refreshing summer blend featuring icy fresh mint leaves crushed with sour lemons.')" class="premium-btn">Order Now</button>
+            </div>
+        </div>
+        <div class="premium-card">
+            <div class="image-wrapper">
+                <img src="https://i.pinimg.com/1200x/e7/6f/da/e76fda54024f2ee375c600a7fb5a9571.jpg" alt="Mango Juice">
+            </div>
+            <div class="card-info">
+                <h3>Fresh Mango Juice</h3>
+                <p>Thick pure blended mango pulp extracted straight out of original mango fields.</p>
+                <button onclick="addToCart('rf-3', 'Fresh Mango Juice', 200, 'Thick pure blended mango pulp extracted straight out of original mango fields.')" class="premium-btn">Order Now</button>
+            </div>
+        </div>
+        <div class="premium-card">
+            <div class="image-wrapper">
+                <img src="https://i.pinimg.com/1200x/74/f3/26/74f3264af9804ca20f427d95b7e74305.jpg" alt="Orange Juice">
+            </div>
+            <div class="card-info">
+                <h3>Fresh Orange Juice</h3>
+                <p>Pure raw vitamin C extracted fresh from natural organic orchards oranges.</p>
+                <button onclick="addToCart('rf-4', 'Fresh Orange Juice', 180, 'Pure raw vitamin C extracted fresh from natural organic orchards oranges.')" class="premium-btn">Order Now</button>
+            </div>
+        </div>
+        <div class="premium-card">
+            <div class="image-wrapper">
+                <img src="https://i.pinimg.com/736x/32/40/2b/32402b388ada0660a51786eb96e1fa9c.jpg" alt="Pina Colada">
+            </div>
+            <div class="card-info">
+                <h3>Royal Pina Colada</h3>
+                <p>Tropical cream blend of rich pineapple juice layers and velvety coconut milk.</p>
+                <button onclick="addToCart('rf-5', 'Royal Pina Colada', 250, 'Tropical cream blend of rich pineapple juice layers and velvety coconut milk.')" class="premium-btn">Order Now</button>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer class="pro-footer">
+    <div class="footer-bottom">
+        <p>&copy; 2026 Foodie Delivery System. All Rights Reserved. Crafted with Luxury Aesthetic ✨</p>
+    </div>
+</footer>
+
+<script src="script.js?v=1.1"></script>
+<script>
+function addToCart(id, name, price, desc) {
+    // Pehle se maujood cart uthao ya khali array banao
+    let cart = JSON.parse(localStorage.getItem('kfc_cart')) || [];
+    
+    // Check karo kya item pehle se cart mein hai?
+    let existingItem = cart.find(item => item.id === id);
+    
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        // Hum ne img property ko default ya dynamically handle karne ke liye set kar diya hai
+        cart.push({ 
+            id: id, 
+            name: name, 
+            price: price, 
+            quantity: 1, 
+            desc: desc
+        });
+    }
+    
+    // Dobara localstorage mein save karo
+    localStorage.setItem('kfc_cart', JSON.stringify(cart));
+    
+    // Direct cart page par le jao
+    window.location.href = "cart.html"; 
+}
+</script>
+</body>
+</html>

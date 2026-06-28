@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie Admin - Live Orders Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4757;
+            --success: #2ed573;
+            --warning: #ffa502;
+            --dark-bg: #0b0b0e;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-light: #f5f6fa;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #16161a 0%, #0b0b0e 100%);
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .admin-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 20px;
+        }
+
+       h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin: 0;
+    /* Yahan --primary ko badal kar --primary-glow kar diya hai */
+    background: linear-gradient(to right, #ffffff, var(--primary-glow));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+        .refresh-badge {
+            background: rgba(46, 213, 115, 0.1);
+            color: var(--success);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid rgba(46, 213, 115, 0.2);
+        }
+
+        .orders-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .order-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 25px;
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
+
+        .order-card:hover {
+            border-color: rgba(255, 71, 87, 0.3);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px dashed var(--card-border);
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+        .order-id {
+            font-weight: 600;
+            color: #a4b0be;
+            font-size: 0.9rem;
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-pending { background: rgba(255, 165, 2, 0.15); color: var(--warning); }
+        .status-kitchen { background: rgba(52, 152, 219, 0.15); color: #3498db; }
+        .status-delivery { background: rgba(155, 89, 182, 0.15); color: #9b59b6; }
+        .status-delivered { background: rgba(46, 213, 115, 0.15); color: var(--success); }
+
+        .customer-info {
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .customer-info div {
+            margin-bottom: 5px;
+        }
+
+        .items-list {
+            background: rgba(255, 255, 255, 0.01);
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #dcdde1;
+            margin-bottom: 6px;
+        }
+
+        .item-row:last-child { margin-bottom: 0; }
+
+        .order-total {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--warning);
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .actions-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-kitchen { background: #3498db; color: white; }
+        .btn-delivery { background: #9b59b6; color: white; }
+        .btn-complete { background: var(--success); color: white; }
+
+        .action-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .no-orders {
+            text-align: center;
+            padding: 40px;
+            color: #a4b0be;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="admin-container">
+    <div class="header-section">
+        <div>
+            <h1>Chef's Live Dashboard</h1>
+            <p style="margin: 5px 0 0 0; color: #a4b0be;">Manage and dispatch incoming restaurant orders</p>
+        </div>
+        <div class="refresh-badge">● Live Connected</div>
+    </div>
+
+    <div class="orders-grid" id="ordersGrid">
+        <div class="no-orders">Connecting to database, please wait...</div>
+    </div>
+</div>
+
+<script type="module">
+    // Firebase ke zaroori functions import karna
+    import { db, collection, addDoc } from "./firebase-config.js";
+    // Real-time fetching aur update ke liye functions import kar rahe hain
+    import { onSnapshot, query, orderBy, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const ordersGrid = document.getElementById('ordersGrid');
+
+    // 1. LIVE ORDERS FETCH LOGIC (onSnapshot automatic database track karega)
+    const ordersQuery = query(collection(db, "Orders"), orderBy("createdAt", "desc"));
+    
+    onSnapshot(ordersQuery, (snapshot) => {
+        ordersGrid.innerHTML = ""; // Purani list saaf karein
+
+        if (snapshot.empty) {
+            ordersGrid.innerHTML = `<div class="no-orders">Abhi tak koi order nahi aaya hai! 😊</div>`;
+            return;
+        }
+
+        snapshot.forEach((documentStructure) => {
+            const orderId = documentStructure.id;
+            const orderData = documentStructure.data();
+            
+            // Status class decide karna design ke liye
+            let statusClass = "status-pending";
+            if(orderData.orderStatus === "In Kitchen") statusClass = "status-kitchen";
+            if(orderData.orderStatus === "Out for Delivery") statusClass = "status-delivery";
+            if(orderData.orderStatus === "Delivered") statusClass = "status-delivered";
+
+            // Items HTML string taiyar karna
+            let itemsHtml = "";
+            if(orderData.orderItems && orderData.orderItems.length > 0) {
+                orderData.orderItems.forEach(item => {
+                    itemsHtml += `
+                        <div class="item-row">
+                            <span>📦 ${item.name} <strong>(x${item.quantity})</strong></span>
+                            <span>Rs. ${item.price * item.quantity}</span>
+                        </div>
+                    `;
+                });
+            }
+
+            // Order Card dynamic HTML structure
+            const cardElement = document.createElement('div');
+            cardElement.className = 'order-card';
+            cardElement.innerHTML = `
+                <div class="order-header">
+                    <span class="order-id">🆔 ID: ${orderId}</span>
+                    <span class="status-badge ${statusClass}">${orderData.orderStatus || 'Pending'}</span>
+                </div>
+                <div class="customer-info">
+                    <div><strong>👤 Customer:</strong> ${orderData.customerName}</div>
+                    <div><strong>📞 Phone:</strong> ${orderData.customerPhone}</div>
+                    <div><strong>📍 Address:</strong> ${orderData.customerAddress}</div>
+                    <div><strong>✉️ Email:</strong> ${orderData.customerEmail || 'Guest'}</div>
+                </div>
+                <div class="items-list">
+                    ${itemsHtml}
+                </div>
+                <div class="order-total">
+                    Total Bill: Rs. ${orderData.totalAmount}
+                </div>
+                <div class="actions-bar">
+                    ${orderData.orderStatus === "Pending" ? `<button class="action-btn btn-kitchen" onclick="updateStatus('${orderId}', 'In Kitchen')">👨‍🍳 Accept & Send to Kitchen</button>` : ''}
+                    ${orderData.orderStatus === "In Kitchen" ? `<button class="action-btn btn-delivery" onclick="updateStatus('${orderId}', 'Out for Delivery')">🚀 Handover to Rider</button>` : ''}
+                    ${orderData.orderStatus === "Out for Delivery" ? `<button class="action-btn btn-complete" onclick="updateStatus('${orderId}', 'Delivered')">✅ Mark as Delivered</button>` : ''}
+                    ${orderData.orderStatus === "Delivered" ? `<span style="color: var(--success); font-size:0.9rem; font-weight:600;">🎉 Order Completed</span>` : ''}
+                </div>
+            `;
+            ordersGrid.appendChild(cardElement);
+        });
+    });
+
+    // 2. UPDATE STATUS LOGIC (Yeh window object par isliye dala taake HTML buttons se hit ho sake)
+    window.updateStatus = async function(id, newStatus) {
+        try {
+            const orderDocRef = doc(db, "Orders", id);
+            await updateDoc(orderDocRef, {
+                orderStatus: newStatus
+            });
+            // Update hote hi snapshot khud screen refresh kar dega!
+        } catch (error) {
+            alert("Status update failed: " + error.message);
+        }
+    }
+</script>
+
+</body>
+</html>

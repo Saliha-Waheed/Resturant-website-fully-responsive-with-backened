@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Reviews - Foodie</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="reviews-page-body">
+
+<header class="navbar reviews-nav">
+    <div class="logo">🍔 Foodie</div>
+    <nav class="nav">
+        <a href="index.html" class="back-home-link">Back to Home</a>
+    </nav>
+</header>
+
+<div class="reviews-main-wrapper">
+    <h2 class="reviews-title">What Our Customers Say</h2>
+    
+    <div class="reviews-layout-grid">
+        
+        <div class="reviews-display-side">
+            <div class="reviews-list-container" id="reviewsGrid">
+                
+                <div class="premium-review-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">"Amazing food and fast delivery. Highly recommended."</p>
+                    <h4 class="user-tag">- Sarah</h4>
+                </div>
+
+                <div class="premium-review-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">"Best burger I have ever tasted."</p>
+                    <h4 class="user-tag">- John</h4>
+                </div>
+
+                <div class="premium-review-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">"Great atmosphere and excellent service."</p>
+                    <h4 class="user-tag">- Alex</h4>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="form-display-side">
+            <div class="premium-form-box">
+                <h3>Leave a Review</h3>
+                <form id="reviewForm">
+                    
+                    <div class="form-field">
+                        <label for="reviewerName">Your Name</label>
+                        <input type="text" id="reviewerName" placeholder="Type your name here..." required>
+                    </div>
+                    
+                    <div class="form-field">
+                        <label for="reviewStars">Rate Your Experience</label>
+                        <select id="reviewStars" required>
+                            <option value="⭐⭐⭐⭐⭐">5 Stars (Excellent)</option>
+                            <option value="⭐⭐⭐⭐">4 Stars (Good)</option>
+                            <option value="⭐⭐⭐">3 Stars (Average)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-field">
+                        <label for="reviewerText">Your Message</label>
+                        <textarea id="reviewerText" placeholder="How was the taste and service?..." rows="4" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn submit-review-btn">Post My Review</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

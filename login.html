@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Foodie Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="luxury-auth-body">
+
+<header class="navbar luxury-nav" style="display: flex; justify-content: space-between; align-items: center; padding: 15px 5%;">
+    <div class="logo" style="color: #2f3542 !important; font-weight: bold; font-size: 1.6rem;">🍔 Foodie</div>
+    <nav class="nav" style="display: flex; align-items: center;">
+        <a href="register.html" class="register-btn" style="text-decoration: none; background: #ff4757; color: white; padding: 8px 18px; border-radius: 20px; font-weight: 500;">Register</a>
+    </nav>
+</header>
+
+<div class="luxury-auth-wrapper">
+    <div class="luxury-login-card">
+        
+        <div class="auth-header-text">
+            <h2>Welcome Back!</h2>
+            <p>Login to manage your orders and track delivery</p>
+        </div>
+        
+        <form id="loginForm">
+            <div class="luxury-field">
+                <label><i class="fa-solid fa-envelope" style="margin-right: 5px; color: #ff4757;"></i> Email Address</label>
+                <input type="email" id="loginEmail" placeholder="Enter your email (e.g., ali@gmail.com)" required>
+            </div>
+
+            <div class="luxury-field">
+                <label><i class="fa-solid fa-lock" style="margin-right: 5px; color: #ff4757;"></i> Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your secret password" required>
+            </div>
+
+            <div style="text-align: right; margin-top: -10px; margin-bottom: 20px;">
+                <a href="#" id="forgotPasswordBtn" style="color: #ff4757; text-decoration: none; font-size: 0.85rem; font-weight: 500;">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="luxury-submit-btn">🔐 Secure Login</button>
+        </form>
+
+        <p class="luxury-auth-switch">Don't have an account? <a href="register.html">Create Account / Register</a></p>
+    </div>
+</div>
+
+<!-- <script src="script.js"></script> -->
+
+<script type="module">
+    // Config se 'auth' lein
+    import { auth } from "./firebase-config.js";
+    // Login aur reset ke functions direct web link se lein
+    import { signInWithEmailAndPassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault(); 
+        
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+        
+        signInWithEmailAndPassword(auth, email, password)
+            .then((userCredential) => {
+                localStorage.setItem('isLoggedIn', 'true'); 
+                alert('Login Successful! Welcome back.');
+                window.location.replace("index.html"); // Home page par redirect
+            })
+            .catch((error) => {
+                alert("Login Failed: " + error.message);
+            });
+    });
+
+    document.getElementById('forgotPasswordBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value;
+        if (!email) {
+            alert("Pehle Email Address box mein apna email likhein.");
+            return;
+        }
+        sendPasswordResetEmail(auth, email)
+            .then(() => {
+                alert("Password reset link aapke email par bhej diya gaya hai!");
+            })
+            .catch((error) => {
+                alert("Error: " + error.message);
+            });
+    });
+</script>

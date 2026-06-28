@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Checkout - Foodie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-glow: #ff4757;
+            --secondary-glow: #ffa502;
+            --dark-bg: #0b0b0e;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-light: #f5f6fa;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #16161a 0%, #0b0b0e 100%);
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .checkout-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 40px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #fff, var(--primary-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subtitle {
+            color: #a4b0be;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #dcdde1;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+            transition: all 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-glow);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 10px rgba(255, 71, 87, 0.2);
+        }
+
+        .order-summary-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed var(--card-border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .total-row {
+            border-top: 1px solid var(--card-border);
+            padding-top: 10px;
+            margin-top: 10px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--secondary-glow);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-glow), var(--secondary-glow));
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.3);
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 71, 87, 0.5);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #a4b0be;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .back-link:hover {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="checkout-container">
+    <h1>Checkout Details</h1>
+    <p class="subtitle">Complete your premium delivery details below</p>
+
+    <div class="order-summary-box">
+        <div class="summary-row">
+            <span>Items in Cart:</span>
+            <span id="summaryItems">0 Items</span>
+        </div>
+        <div class="summary-row total-row">
+            <span>Total Amount:</span>
+            <span id="summaryTotal">Rs. 0</span>
+        </div>
+    </div>
+
+    <form id="orderForm">
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="custName" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="custPhone" placeholder="e.g., 03001234567" required>
+        </div>
+
+        <div class="form-group">
+            <label>Full Delivery Address</label>
+            <textarea id="custAddress" rows="3" placeholder="House number, Street, Area name..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">🚀 Place Premium Order</button>
+    </form>
+
+    <a href="cart.html" class="back-link">← Modify Cart Items</a>
+</div>
+
+<script type="module">
+    import { auth, db, collection, addDoc, serverTimestamp, onAuthStateChanged } from "./firebase-config.js";
+
+    let currentUserEmail = "";
+    let cart = JSON.parse(localStorage.getItem('kfc_cart')) || [];
+
+    // 1. Check user login status
+    onAuthStateChanged(auth, (user) => {
+        if (!user) {
+            alert("Security Check: Please login first!");
+            window.location.href = "login.html";
+        } else {
+            currentUserEmail = user.email;
+        }
+    });
+
+    // 2. Load Cart Info on Screen
+    function displaySummary() {
+        let totalItems = 0;
+        let totalBill = 0;
+
+        cart.forEach(item => {
+            totalItems += item.quantity;
+            totalBill += (item.price * item.quantity);
+        });
+
+        document.getElementById('summaryItems').innerText = totalItems + " Items";
+        document.getElementById('summaryTotal').innerText = "Rs. " + totalBill;
+    }
+    displaySummary();
+
+    // 3. Form Submit -> Save to Cloud Firestore
+    document.getElementById('orderForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        if (cart.length === 0) {
+            alert("Aapka cart khali hai! Pehle menu se kuch select karein.");
+            window.location.href = "menu.html";
+            return;
+        }
+
+        const name = document.getElementById('custName').value;
+        const phone = document.getElementById('custPhone').value;
+        const address = document.getElementById('custAddress').value;
+
+        let totalBill = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+
+        try {
+            // Saving data to Firestore
+            const docRef = await addDoc(collection(db, "Orders"), {
+                customerEmail: currentUserEmail,
+                customerName: name,
+                customerPhone: phone,
+                customerAddress: address,
+                orderItems: cart,
+                totalAmount: totalBill,
+                orderStatus: "Pending",
+                createdAt: serverTimestamp()
+            });
+
+            alert(`🎉 Order Placed Successfully!\nYour Order ID is: ${docRef.id}`);
+            localStorage.removeItem('kfc_cart');
+            window.location.href = "index.html";
+
+        } catch (error) {
+            alert("Order Failed: " + error.message);
+            console.error("Firestore Error:", error);
+        }
+    });
+</script>
+
+</body>
+</html>
